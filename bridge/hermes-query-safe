@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Allowlisted query wrapper for the Hermes bridge. This is the file you grant
+# in sudoers so CLIs get read-only query access without raw DB handles:
+#   youruser ALL=(ALL) NOPASSWD: /opt/hermes-bridge/bridge/hermes-query-safe
+set -Eeuo pipefail
+BRIDGE="${HERMES_BRIDGE_HOME:-/opt/hermes-bridge}"
+
+if [[ $# -lt 1 ]]; then
+  exec python3 "$BRIDGE/bridge/hermes_query.py" --ssh-command context
+fi
+
+cmd="$1"
+shift || true
+
+case "$cmd" in
+  context|status|recent|search|session|graph-status|client|open-loops|continue-last|credentials|policies)
+    ;;
+  *)
+    echo "Allowed commands: context, status, recent, search, session, graph-status, client, open-loops, continue-last, credentials, policies" >&2
+    exit 2
+    ;;
+esac
+
+exec python3 "$BRIDGE/bridge/hermes_query.py" --ssh-command "$(printf '%q ' "$cmd" "$@")"

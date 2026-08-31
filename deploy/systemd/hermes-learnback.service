@@ -1,0 +1,12 @@
+[Unit]
+Description=Hermes learn-back dashboard and approval gate
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/hermes-bridge/learnback/server.py
+Environment=HERMES_LEARNBACK_BASE=/opt/hermes-bridge/learnback
+Environment=HOME=/root
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

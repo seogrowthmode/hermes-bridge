@@ -1,0 +1,9 @@
+[Unit]
+Description=Hermes learn-back batch distill (one lane per run)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/hermes-bridge/learnback/auto-run.sh
+Environment=HERMES_LEARNBACK_BASE=/opt/hermes-bridge/learnback
+Environment=HOME=/root
+TimeoutStartSec=600

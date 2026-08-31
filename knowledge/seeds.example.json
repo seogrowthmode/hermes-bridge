@@ -1,0 +1,13 @@
+{
+  "clients": ["Acme Corp", "Example Clinic", "Second Client Inc"],
+  "tools": [
+    "Stripe",
+    "Vercel",
+    "GitHub",
+    "Supabase",
+    "Postgres",
+    "Notion",
+    "Linear",
+    "Slack"
+  ]
+}

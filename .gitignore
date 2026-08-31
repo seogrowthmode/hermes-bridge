@@ -1,0 +1,40 @@
+# ---- local state: never commit any of this ----
+
+# learn-back runtime
+learnback/config.json
+learnback/learnback.db
+learnback/learnback.db-journal
+learnback/runner.log
+learnback/full-run.lock
+learnback/full-run-progress.txt
+learnback/lane-rotation
+
+# knowledge sync runtime
+knowledge/seeds.json
+knowledge/brainpack/
+knowledge/outbox/
+knowledge/logs/
+knowledge/manifest.json
+knowledge/sync.lock
+
+# learned agent memory (may contain private operational facts)
+MEMORY.md
+data/
+
+# databases in general
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# secrets / env
+.env
+.env.*
+*.pem
+*oauth.config
+credentials/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/

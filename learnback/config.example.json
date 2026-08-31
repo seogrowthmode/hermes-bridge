@@ -1,0 +1,24 @@
+{
+  "router_base": "http://127.0.0.1:18081",
+  "model": "claude-haiku-4-5-20251001",
+  "batch_size": 40,
+  "memory_path": "/root/.hermes/memories/MEMORY.md",
+  "bind_host": "127.0.0.1",
+  "bind_port": 3312,
+  "auth_token": "CHANGE-ME-long-random-string",
+  "sync_service": "hermes-knowledge-sync.service",
+  "lanes": {
+    "claude": {
+      "db": "/var/lib/my-transcript-sync/claude_sessions.db",
+      "sessions": "claude_sessions",
+      "messages": "claude_messages",
+      "id_col": "thread_id"
+    },
+    "codex": {
+      "db": "/var/lib/my-transcript-sync/codex_sessions.db",
+      "sessions": "codex_threads",
+      "messages": "codex_messages",
+      "id_col": "thread_id"
+    }
+  }
+}

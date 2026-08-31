@@ -1,0 +1,12 @@
+[Unit]
+Description=Generate the Hermes shared context brainpack and push to workstations
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/hermes-bridge/knowledge/sync_knowledge.sh
+Environment=HERMES_KNOWLEDGE_BASE=/opt/hermes-bridge/knowledge
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

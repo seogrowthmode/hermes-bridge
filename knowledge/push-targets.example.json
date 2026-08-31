@@ -1,0 +1,11 @@
+[
+  {
+    "host": "user@workstation1.lan",
+    "home": "/home/user",
+    "obsidian_path": "/home/user/Documents/ObsidianVault/Hermes"
+  },
+  {
+    "host": "user@workstation2.lan",
+    "home": "/Users/user"
+  }
+]

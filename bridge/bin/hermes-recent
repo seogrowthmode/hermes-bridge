@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+BRIDGE="${HERMES_BRIDGE_HOME:-/opt/hermes-bridge}"
+exec sudo -n "$BRIDGE/bridge/hermes-query-safe" recent "$@"
